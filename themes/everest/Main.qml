@@ -333,6 +333,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "panel"
+        signingInText: qsTr("Checking expedition pass…")
+        failedText: qsTr("Expedition pass rejected. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "MT. EVEREST"

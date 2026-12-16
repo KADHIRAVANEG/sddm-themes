@@ -156,6 +156,30 @@ def prepare_theme(source, stage, qt, fps=12, width=1280, duration=15):
     stage.chmod(0o755)
 
 
+def check_staged_theme(stage, qt):
+    """Load the prepared package with the installed greeter before publishing it."""
+    greeter = greeter_name(qt)
+    qmlscene = shutil.which("qmlscene6" if qt == 6 else "qmlscene")
+    if not qmlscene:
+        raise RuntimeError(f"Install the Qt{qt} qmlscene tool to validate the staged theme before activation.")
+    env = dict(os.environ, QT_QPA_PLATFORM="offscreen", QT_QUICK_BACKEND="software")
+    try:
+        preview = subprocess.run([qmlscene, str(stage / "Main.qml")], env=env, capture_output=True, text=True, timeout=4)
+    except subprocess.TimeoutExpired:
+        pass  # A valid QML scene remains open until stopped.
+    else:
+        raise RuntimeError(f"Staged QML exited before activation (code {preview.returncode}): {(preview.stderr or preview.stdout).strip()}")
+    command = [greeter, "--test-mode", "--theme", str(stage)]
+    try:
+        result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=5)
+    except subprocess.TimeoutExpired as error:
+        output = (error.stderr or b"").decode(errors="replace") if isinstance(error.stderr, bytes) else (error.stderr or "")
+        if "QQmlApplicationEngine failed to load component" in output or "module " in output and " is not installed" in output:
+            raise RuntimeError(f"Staged theme failed to load: {output.strip()}") from error
+        return
+    raise RuntimeError(f"Staged greeter exited before activation (code {result.returncode}): {(result.stderr or result.stdout).strip()}")
+
+
 def install_theme(source, theme, qt, root, *, fps=12, width=1280, duration=15):
     root = Path(root).absolute()
     base = root / "usr/share/sddm/themes"
@@ -194,6 +218,8 @@ def _install_theme(source, theme, qt, root, *, fps=12, width=1280, duration=15):
     with tempfile.TemporaryDirectory(prefix=f".{theme}-", dir=base) as work:
         stage = Path(work) / "theme"
         prepare_theme(source, stage, qt, fps, width, duration)
+        if root == Path("/"):
+            check_staged_theme(stage, qt)
         updated = set_ini_value((original_conf or b"").decode(), "Theme", "Current", theme)
         descriptor, name = tempfile.mkstemp(prefix=".sddm-conf-", dir=conf.parent)
         config_temp = Path(name)

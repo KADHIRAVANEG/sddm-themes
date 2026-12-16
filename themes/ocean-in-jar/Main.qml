@@ -320,6 +320,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Unlocking the ocean…")
+        failedText: qsTr("The tide turned you back. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "OCEAN JAR"

@@ -348,6 +348,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "stripe"
+        signingInText: qsTr("Starting engine…")
+        failedText: qsTr("Ignition denied. Check your credentials.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "BMW MUSEUM"

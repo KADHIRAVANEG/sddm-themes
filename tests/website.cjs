@@ -25,7 +25,20 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
       return route.fulfill({ path: file, contentType: types[path.extname(file)] });
     });
     await page.goto('http://localhost/website/');
-    assert.equal(await page.locator('.card').count(), 44);
+    assert.equal(await page.locator('.card').count(), 50);
+    assert.equal(await page.evaluate(() => {
+      const originalName = themes[0].name;
+      const originalTag = themes[0].tag;
+      themes[0].name = '<img id="catalog-injection">';
+      themes[0].tag = '<svg id="tag-injection">';
+      buildGrid();
+      const safe = !document.querySelector('#catalog-injection, #tag-injection') &&
+        document.querySelector('.card-name').textContent === themes[0].name;
+      themes[0].name = originalName;
+      themes[0].tag = originalTag;
+      buildGrid();
+      return safe;
+    }), true);
     // Interaction during the initial delay must permanently cancel startup autoplay.
     await page.locator('#nextBtn').click();
     await page.waitForTimeout(2200);
@@ -61,7 +74,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
     await page.locator('#search').fill('no-theme-matches-this');
     assert.equal(await page.locator('#noResults').isVisible(), true);
     await page.locator('#noResults button').click();
-    assert.equal(await page.locator('.card').count(), 44);
+    assert.equal(await page.locator('.card').count(), 50);
 
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => { throw new Error('Denied'); } } }));
     await page.locator('#spotlightCopy').click();

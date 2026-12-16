@@ -319,6 +319,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "panel"
+        signingInText: qsTr("Starting your drive…")
+        failedText: qsTr("The key did not match. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "NISSAN DRIFT"

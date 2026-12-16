@@ -477,6 +477,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "panel"
+        signingInText: qsTr("Checking the pond…")
+        failedText: qsTr("The pond did not recognize you. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "KOI POND"

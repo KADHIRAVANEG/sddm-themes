@@ -253,6 +253,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Checking your magic…")
+        failedText: qsTr("Oops! That did not work. Try again ♡")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "KAWAII"

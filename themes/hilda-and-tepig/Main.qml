@@ -212,6 +212,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Beginning the battle…")
+        failedText: qsTr("That move failed. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "HILDA & TEPIG"

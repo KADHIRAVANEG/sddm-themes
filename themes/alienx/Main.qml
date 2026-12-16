@@ -207,6 +207,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("Scanning DNA signature…")
+        failedText: qsTr("DNA signature rejected. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "ALIEN X"

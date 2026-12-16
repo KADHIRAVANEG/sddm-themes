@@ -7,6 +7,7 @@ const themes = window.THEME_CATALOG;
 const assetUrl = (id, asset) => `../themes/${id}/${asset}`;
 const wpUrl = id => assetUrl(id, themes.find(t => t.id === id).wallpaper);
 const thumbUrl = id => assetUrl(id, themes.find(t => t.id === id).thumbnail);
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 document.querySelectorAll("[data-theme-count]").forEach(el => el.textContent = themes.length);
 
 /* ── Clock helpers ──────────────────────────────────── */
@@ -330,7 +331,7 @@ function genericLayout(t, n) {
   return `
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 60%);z-index:1;"></div>
     <div style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);width:600px;z-index:3;text-align:center;">
-      <div style="color:${t.accent};font-size:56px;font-weight:900;letter-spacing:.05em;text-shadow:0 0 40px ${t.accent}88;">${t.name}</div>
+      <div style="color:${t.accent};font-size:56px;font-weight:900;letter-spacing:.05em;text-shadow:0 0 40px ${t.accent}88;">${escapeHtml(t.name)}</div>
       <div style="margin-top:24px;display:flex;justify-content:center;gap:16px;">
         <div style="width:220px;height:48px;background:rgba(0,0,0,.6);border:1px solid ${t.accent};color:${t.accent};font-size:18px;line-height:48px;padding-left:12px;">${USER} ▾</div>
         <div style="width:220px;height:48px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;line-height:48px;padding-left:12px;letter-spacing:4px;">••••••••</div>
@@ -563,13 +564,21 @@ function buildGrid() {
     card.style.backgroundImage = `url(${thumbUrl(t.id)})`;
     card.style.backgroundSize = "cover";
     card.style.backgroundPosition = "center";
-    card.innerHTML = `
-      <div class="card-overlay"></div>
-      <div class="card-info">
-        <div class="card-name">${t.name}</div>
-        <div class="card-tag">${t.tag}</div>
-      </div>
-      <div class="card-accent-bar" style="background:${t.accent}"></div>`;
+    const overlay = document.createElement("div");
+    overlay.className = "card-overlay";
+    const info = document.createElement("div");
+    info.className = "card-info";
+    const name = document.createElement("div");
+    name.className = "card-name";
+    name.textContent = t.name;
+    const tag = document.createElement("div");
+    tag.className = "card-tag";
+    tag.textContent = t.tag;
+    const accent = document.createElement("div");
+    accent.className = "card-accent-bar";
+    accent.style.backgroundColor = t.accent;
+    info.append(name, tag);
+    card.append(overlay, info, accent);
     card.addEventListener("click", () => {
       stopAuto();
       activeIndex = themes.indexOf(t);

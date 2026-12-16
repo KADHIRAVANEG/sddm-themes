@@ -214,6 +214,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "stripe"
+        signingInText: qsTr("Spinning up your session…")
+        failedText: qsTr("Web access denied. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "SPIDERMAN"

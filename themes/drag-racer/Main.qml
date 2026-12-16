@@ -257,6 +257,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Starting the run…")
+        failedText: qsTr("False start. Check your credentials.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "DRAG RACER"

@@ -398,6 +398,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "stripe"
+        signingInText: qsTr("Checking driver credentials…")
+        failedText: qsTr("Driver credentials rejected. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "CLASSIC JDM"

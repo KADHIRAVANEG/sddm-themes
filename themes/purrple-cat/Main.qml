@@ -210,6 +210,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Checking your paws…")
+        failedText: qsTr("Paws not recognized. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "PURRPLE CAT"

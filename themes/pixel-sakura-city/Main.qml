@@ -214,6 +214,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pixel"
+        signingInText: qsTr("LOADING CITY…")
+        failedText: qsTr("ACCESS DENIED // Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "PIXEL SAKURA"

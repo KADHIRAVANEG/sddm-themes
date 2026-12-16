@@ -223,6 +223,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "stripe"
+        signingInText: qsTr("Awakening the dragon…")
+        failedText: qsTr("The dragon refused. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "ZORO DRAGON"

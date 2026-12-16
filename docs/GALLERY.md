@@ -48,3 +48,9 @@
 | `pixel-sakura-city` | ![Preview](../themes/pixel-sakura-city/assets/thumbnail.jpg) |
 | `pokeball` | ![Preview](../themes/pokeball/assets/thumbnail.jpg) |
 | `super-mario-pixel` | ![Preview](../themes/super-mario-pixel/assets/thumbnail.jpg) |
+| `last-of-us` | ![Preview](../themes/last-of-us/assets/thumbnail.jpg) |
+| `pixel-coffee` | ![Preview](../themes/pixel-coffee/assets/thumbnail.jpg) |
+| `pixel-nightcity` | ![Preview](../themes/pixel-nightcity/assets/thumbnail.jpg) |
+| `pixel-rainyroom` | ![Preview](../themes/pixel-rainyroom/assets/thumbnail.jpg) |
+| `pixel-skyscrappers` | ![Preview](../themes/pixel-skyscrappers/assets/thumbnail.jpg) |
+| `uwu` | ![Preview](../themes/uwu/assets/thumbnail.jpg) |

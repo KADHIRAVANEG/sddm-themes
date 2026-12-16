@@ -254,6 +254,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "panel"
+        signingInText: qsTr("Boarding the ship…")
+        failedText: qsTr("No passage, matey. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "BLACK PEARL"

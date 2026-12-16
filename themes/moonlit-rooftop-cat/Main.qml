@@ -305,6 +305,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Following the moonlight…")
+        failedText: qsTr("The cat does not know you yet. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "MOONLIT ROOFTOP"

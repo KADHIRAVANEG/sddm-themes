@@ -213,6 +213,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("Checking access…")
+        failedText: qsTr("Access denied. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "HOODIE HACKER"

@@ -249,6 +249,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("Opening the scene…")
+        failedText: qsTr("Access denied. Check your credentials.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "MARVEL"

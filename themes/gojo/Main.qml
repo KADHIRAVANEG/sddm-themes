@@ -217,6 +217,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("Crossing infinity…")
+        failedText: qsTr("Infinity rejected that entry. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "GOJO"

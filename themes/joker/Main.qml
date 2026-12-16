@@ -231,6 +231,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("The curtain is rising…")
+        failedText: qsTr("The joke missed. Check your password.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "JOKER"

@@ -353,6 +353,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "stripe"
+        signingInText: qsTr("Checking identity…")
+        failedText: qsTr("Identity rejected. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "SENJOUGAHARA"

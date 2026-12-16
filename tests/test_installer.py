@@ -13,6 +13,13 @@ import mp4_to_gif
 
 
 class InstallerTests(unittest.TestCase):
+    def test_staged_greeter_must_remain_running(self):
+        with patch.object(install, "greeter_name", return_value="sddm-greeter-qt6"), patch.object(install.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, "", "QML load failed")):
+            with self.assertRaisesRegex(RuntimeError, "QML load failed"):
+                install.check_staged_theme(Path("/tmp/stage"), 6)
+        with patch.object(install, "greeter_name", return_value="sddm-greeter-qt6"), patch.object(install.subprocess, "run", side_effect=subprocess.TimeoutExpired([], 5)):
+            install.check_staged_theme(Path("/tmp/stage"), 6)
+
     def test_unsafe_theme_ids_are_rejected(self):
         for value in ("../marvel", "../../../../tmp/theme", "/tmp/theme", "marvel/", "unknown", "marvel;id"):
             with self.subTest(value=value), self.assertRaises(ValueError):

@@ -356,6 +356,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Checking the secret handshake…")
+        failedText: qsTr("Nope. Wrong password. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "DEADPOOL"

@@ -1,8 +1,10 @@
 # SDDM Themes
 
-44 standalone Qt Quick login themes for SDDM, with distinct layouts and shared authentication helpers packaged inside each theme.
+50 standalone Qt Quick login themes for SDDM, with distinct layouts and shared authentication helpers packaged inside each theme.
 
-[Browse the showcase](https://joker-53.github.io/sddm-themes/) · [Theme gallery](docs/GALLERY.md) · [Customization](docs/CUSTOMIZATION.md) · [Development and testing](docs/TESTING.md)
+The newest additions are The Last of Us, Pixel Coffee, Pixel Night City, Pixel Rainy Room, Pixel Skyscrapers, and UwU. Each uses its own animated wallpaper and login composition.
+
+[Browse the showcase](https://kadhiravaneg.github.io/sddm-themes/) · [Theme gallery](docs/GALLERY.md) · [Customization](docs/CUSTOMIZATION.md) · [Development and testing](docs/TESTING.md)
 
 ## Install
 
@@ -17,7 +19,7 @@ sudo ./install.sh marvel
 
 Without a theme ID, the installer prompts for a theme number. Use `--qt 5` or `--qt 6` to select a greeter explicitly; both require the corresponding SDDM executable. Themes use Qt 5.15 or Qt6 APIs. Qt selection through theme metadata requires an SDDM version supporting `QtVersion` (SDDM 0.21 or newer is recommended).
 
-The installer prepares the complete package, converts animated media, sets Qt metadata, and writes configuration before replacing the installed theme. Existing themes and `/etc/sddm.conf` are backed up. A preparation failure leaves the active package unchanged; a configuration publication failure restores the old package. Other files in `/etc/sddm.conf.d` are preserved; `/etc/sddm.conf` provides the final theme setting.
+The installer prepares the complete package, converts animated media, sets Qt metadata, and checks that the staged package starts in the installed greeter before replacing the active theme. Existing themes and `/etc/sddm.conf` are backed up. A preparation or startup failure leaves the active package unchanged; a configuration publication failure restores the old package. Other files in `/etc/sddm.conf.d` are preserved; `/etc/sddm.conf` provides the final theme setting.
 
 The theme takes effect at the next login. **Save your work before restarting SDDM from a TTY:** restarting the display manager ends graphical sessions.
 
@@ -40,6 +42,8 @@ Uninstalled animated themes show their shipped thumbnail in QML. The installer g
 Every design uses an account dropdown with the last logged-in user selected by default. Themes read SDDM's remembered user; SDDM handles saving it after a successful login. If that account is unavailable, the selector falls back to the saved account index or the first available account. The selection stays in sync between desktop and compact layouts.
 
 Failed logins clear and refocus the visible password, mark the field, and show feedback styled for that design. Starting a correction clears the old error. Feedback stays clear of login and system controls. Switching layouts clears both password fields while keeping the selected account and session.
+
+Signing-in and failed-login messages use theme-specific wording and a status treatment matched to each design.
 
 All themes include a visible sign-in control, readable input text and a separate session/power footer. Desktop compositions scale to the display; smaller screens use a compact form with full-size controls. Generate a gallery of actual QML screenshots at five resolutions with `python3 scripts/check_qml.py --qt 6 --render build/theme-layouts`, then open `build/theme-layouts/index.html`. See [testing](docs/TESTING.md) for dependencies and [layout guidance](docs/LAYOUTS.md) for design conventions.
 
@@ -85,7 +89,7 @@ python3 -m http.server 8000
 
 You can also open `website/index.html` directly. Browser playback/clipboard policies vary; thumbnails and manual command copying remain available. Website greeter overlays are illustrative HTML previews, not QML screenshots.
 
-GitHub Pages deployment runs the validation, installer, Qt5/Qt6 and browser checks before publishing a staged site containing only the website and its media.
+GitHub Pages deployment runs the validation, installer, Qt5/Qt6 and browser checks before publishing a staged site containing only the website and its media. Website videos are encoded as short, silent previews; installation still uses the original files.
 
 ## Author
 

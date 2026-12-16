@@ -314,6 +314,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("Initializing session…")
+        failedText: qsTr("AUTH FAILED // Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "NEON"

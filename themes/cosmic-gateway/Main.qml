@@ -291,6 +291,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("Opening the gateway…")
+        failedText: qsTr("Gateway access denied. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "COSMIC GATEWAY"

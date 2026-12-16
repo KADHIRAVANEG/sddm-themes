@@ -402,6 +402,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "panel"
+        signingInText: qsTr("Entering the Spider Verse…")
+        failedText: qsTr("Wrong dimension. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "SPIDER-VERSE"

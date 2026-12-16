@@ -207,6 +207,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Following the blossoms…")
+        failedText: qsTr("The blossoms turned you back. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "SAKURA LAKE"

@@ -210,6 +210,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "stripe"
+        signingInText: qsTr("Drawing the blade…")
+        failedText: qsTr("Blade denied. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "ZORO BLUE"

@@ -214,6 +214,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pixel"
+        signingInText: qsTr("LOADING PLAYER…")
+        failedText: qsTr("GAME OVER // Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "PIXEL GAMING"

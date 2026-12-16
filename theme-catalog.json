@@ -544,6 +544,78 @@
       "wallpaper": "assets/wallpaper.mp4",
       "thumbnail": "assets/thumbnail.jpg",
       "animated": true
+    },
+    {
+      "id": "last-of-us",
+      "name": "THE LAST OF US",
+      "tag": "overgrown window",
+      "accent": "#c9aa70",
+      "cats": [
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-coffee",
+      "name": "PIXEL COFFEE",
+      "tag": "rainy caf\u00e9 window",
+      "accent": "#f3ac72",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-nightcity",
+      "name": "PIXEL NIGHT CITY",
+      "tag": "neon skyline",
+      "accent": "#f38cbd",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-rainyroom",
+      "name": "PIXEL RAINY ROOM",
+      "tag": "blue midnight room",
+      "accent": "#6ca9f2",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-skyscrappers",
+      "name": "PIXEL SKYSCRAPERS",
+      "tag": "sunset city silhouette",
+      "accent": "#ef91b8",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "uwu",
+      "name": "UWU",
+      "tag": "monochrome fantasy world",
+      "accent": "#c4d8ea",
+      "cats": [
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
     }
   ]
 }

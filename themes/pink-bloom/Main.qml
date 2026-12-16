@@ -214,6 +214,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Opening the garden…")
+        failedText: qsTr("That key did not bloom. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "PINK BLOOM"

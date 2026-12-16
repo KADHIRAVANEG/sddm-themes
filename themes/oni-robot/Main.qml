@@ -221,6 +221,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "panel"
+        signingInText: qsTr("Running identity scan…")
+        failedText: qsTr("IDENTITY MISMATCH // Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "MECHA ONI"

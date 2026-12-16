@@ -299,6 +299,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Pawprint check in progress…")
+        failedText: qsTr("Pawprint not recognized. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "CAT POND"

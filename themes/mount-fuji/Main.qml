@@ -207,6 +207,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("Beginning the ascent…")
+        failedText: qsTr("Entry denied. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "MOUNT FUJI"

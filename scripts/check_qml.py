@@ -40,7 +40,7 @@ def render_gallery(destination):
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theme layout review</title>
 <style>body{margin:24px;background:#17191e;color:#fff;font:16px sans-serif}h1{font-size:28px}p{color:#d4dbe2}select{padding:10px;font:inherit}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:24px}h2{font-size:18px}img{display:block;width:100%;border:1px solid #56616b}a:focus-visible{outline:3px solid #fff}</style>
-<h1>Theme layout review</h1><p>44 native QML themes. Select a screen size; click an image to inspect it at full resolution. Videos use their shipped thumbnails.</p>
+<h1>Theme layout review</h1><p>''' + str(len(themes)) + ''' native QML themes. Select a screen size; click an image to inspect it at full resolution. Videos use their shipped thumbnails.</p>
 <label for="resolution">Screen size </label><select id="resolution"><option>1920x1080</option><option>1366x768</option><option>1024x768</option><option>800x600</option><option>3440x1440</option></select>
 <label><input type="checkbox" id="failure"> Show login failure</label>
 <main>''' + cards + '''</main><script>function update(){for(const link of document.querySelectorAll('[data-theme]')){link.href=link.dataset.theme+'-'+document.querySelector('select').value+(document.querySelector('#failure').checked?'-failure':'')+'.png';link.firstElementChild.src=link.href;}}document.querySelector('select').addEventListener('change',update);document.querySelector('#failure').addEventListener('change',update);</script></html>''')

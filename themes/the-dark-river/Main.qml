@@ -321,6 +321,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "panel"
+        signingInText: qsTr("Crossing the dark river…")
+        failedText: qsTr("The river turned you back. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "THE DARK RIVER"

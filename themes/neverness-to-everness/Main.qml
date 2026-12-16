@@ -281,6 +281,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "stripe"
+        signingInText: qsTr("Crossing the threshold…")
+        failedText: qsTr("The threshold rejected you. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "NTE ANIME"

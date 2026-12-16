@@ -213,6 +213,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pixel"
+        signingInText: qsTr("ENTERING LEVEL…")
+        failedText: qsTr("TRY AGAIN, PLAYER!")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "SUPER MARIO"

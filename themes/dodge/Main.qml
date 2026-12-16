@@ -217,6 +217,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "stripe"
+        signingInText: qsTr("Turning the key…")
+        failedText: qsTr("Ignition denied. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "DODGE HELLCAT"

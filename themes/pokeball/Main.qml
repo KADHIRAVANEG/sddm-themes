@@ -312,6 +312,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Choosing your trainer…")
+        failedText: qsTr("Trainer not recognized. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "POKEBALL"

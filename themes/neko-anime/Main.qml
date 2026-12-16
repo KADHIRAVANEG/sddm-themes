@@ -217,6 +217,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "panel"
+        signingInText: qsTr("Checking your whiskers…")
+        failedText: qsTr("Whiskers not recognized. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "NEKO KAWAII"

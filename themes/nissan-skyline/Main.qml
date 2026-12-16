@@ -276,6 +276,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("Starting the Skyline…")
+        failedText: qsTr("Ignition denied. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "NISSAN SKYLINE"

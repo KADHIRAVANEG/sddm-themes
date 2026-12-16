@@ -306,6 +306,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "panel"
+        signingInText: qsTr("Checking the wanted list…")
+        failedText: qsTr("Name not found, partner. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "RDR2"

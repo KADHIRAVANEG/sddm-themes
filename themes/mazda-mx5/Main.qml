@@ -215,6 +215,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "stripe"
+        signingInText: qsTr("Turning the ignition…")
+        failedText: qsTr("The key did not match. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "MAZDA MX5"

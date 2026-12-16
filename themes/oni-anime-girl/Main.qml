@@ -229,6 +229,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "line"
+        signingInText: qsTr("Checking your spirit…")
+        failedText: qsTr("Spirit not recognized. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "ONI GIRL"

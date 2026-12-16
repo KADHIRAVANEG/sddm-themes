@@ -314,6 +314,9 @@ Rectangle {
     }
 
     Common.LoginStatus {
+        treatment: "pill"
+        signingInText: qsTr("Chasing the sunset…")
+        failedText: qsTr("The path is closed. Try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "MOUNTAIN SUNSET"

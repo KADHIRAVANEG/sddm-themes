@@ -11,15 +11,25 @@ Rectangle {
     property color foreground: "#ffffff"
     property string fontFamily: "sans-serif"
     property string title: ""
+    property string treatment: "panel"
+    property string signingInText: qsTr("Signing in…")
+    property string failedText: qsTr("Login failed. Check your username and password.")
     property real cornerRadius: 8
     visible: controller.errorMessage.length > 0 || controller.busy
     width: Math.min(parent.width - 32, compactMode ? 600 : 460)
-    height: message.implicitHeight + 28
-    radius: cornerRadius
+    height: message.implicitHeight + (titleLabel.visible ? titleLabel.implicitHeight + 8 : 0) + 28
+    radius: treatment === "pixel" || treatment === "line" || treatment === "stripe" ? 0 : cornerRadius
     color: surface
-    border.color: accent
-    border.width: 2
+    border.color: treatment === "pill" ? "transparent" : accent
+    border.width: treatment === "panel" || treatment === "pixel" ? 2 : treatment === "stripe" ? 1 : 0
     z: 1000
+
+    Rectangle {
+        width: status.treatment === "line" ? parent.width : status.treatment === "stripe" ? 5 : 0
+        height: status.treatment === "line" ? 2 : parent.height
+        anchors.bottom: status.treatment === "line" ? parent.bottom : undefined
+        color: status.accent
+    }
 
     // Keep feedback beside the active form and clear of input, clock and power controls.
     function place() {
@@ -110,18 +120,33 @@ Rectangle {
         }
     }
 
-    Text {
-        id: message
-        objectName: "loginStatusMessage"
+    Column {
         anchors.centerIn: parent
         width: parent.width - 32
-        text: (status.title ? status.title + " · " : "") + (controller.errorMessage || qsTr("Signing in…"))
-        color: status.foreground
-        font.family: status.fontFamily
-        font.pixelSize: 18
-        wrapMode: Text.WordWrap
-        horizontalAlignment: Text.AlignHCenter
-        Accessible.role: Accessible.AlertMessage
-        Accessible.name: text
+        spacing: 6
+        Text {
+            id: titleLabel
+            visible: status.title.length > 0
+            width: parent.width
+            text: status.title
+            color: status.accent
+            font.family: status.fontFamily
+            font.pixelSize: 12
+            font.bold: true
+            font.letterSpacing: status.treatment === "pixel" || status.treatment === "stripe" ? 2 : 1
+            elide: Text.ElideRight
+        }
+        Text {
+            id: message
+            objectName: "loginStatusMessage"
+            width: parent.width
+            text: controller.rejected ? status.failedText : (controller.errorMessage || status.signingInText)
+            color: status.foreground
+            font.family: status.fontFamily
+            font.pixelSize: status.treatment === "pixel" ? 16 : 18
+            wrapMode: Text.WordWrap
+            Accessible.role: Accessible.AlertMessage
+            Accessible.name: text
+        }
     }
 }
