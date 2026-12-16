@@ -1,182 +1,101 @@
-# SDDM Themes ! 
+# SDDM Themes
 
-For reference visit the showcase → **[kadhiravaneg.github.io/sddm-themes](https://kadhiravaneg.github.io/sddm-themes)**
+50 standalone Qt Quick login themes for SDDM, with distinct layouts and shared authentication helpers packaged inside each theme.
 
-44 self-contained SDDM (Qt5/Qt6) themes, each built around one of the
-reference wallpapers with a **deliberately different layout structure** —
-no shared components, no copy-paste UI. Pick the one you want and install it.
+The newest additions are The Last of Us, Pixel Coffee, Pixel Night City, Pixel Rainy Room, Pixel Skyscrapers, and UwU. Each uses its own animated wallpaper and login composition.
 
-## 44 Themes Gallery
-
-| Theme | Preview | Theme | Preview | Theme | Preview |
-|---|---|---|---|---|---|
-| `alienx` | ![Preview](alienx/assets/wallpaper.png) | `bmw` | ![Preview](bmw/assets/wallpaper.jpg) | `bmw-m3` | ![Preview](bmw-m3/assets/thumbnail.jpg) |
-| `cat-pond` | ![Preview](cat-pond/assets/thumbnail.jpg) | `classic-jdm` | ![Preview](classic-jdm/assets/wallpaper.jpg) | `cosmic-gateway` | ![Preview](cosmic-gateway/assets/thumbnail.jpg) |
-| `deadpool` | ![Preview](deadpool/assets/wallpaper.jpg) | `dodge` | ![Preview](dodge/assets/thumbnail.jpg) | `drag-racer` | ![Preview](drag-racer/assets/wallpaper.jpg) |
-| `everest` | ![Preview](everest/assets/thumbnail.jpg) | `fish-in-rock-pond` | ![Preview](fish-in-rock-pond/assets/thumbnail.jpg) | `gojo` | ![Preview](gojo/assets/wallpaper.png) |
-| `hilda-and-tepig` | ![Preview](hilda-and-tepig/assets/thumbnail.jpg) | `hitagi-senjougahara` | ![Preview](hitagi-senjougahara/assets/thumbnail.jpg) | `hoodie` | ![Preview](hoodie/assets/thumbnail.jpg) |
-| `joker` | ![Preview](joker/assets/wallpaper.jpg) | `kawaii` | ![Preview](kawaii/assets/wallpaper.png) | `marvel` | ![Preview](marvel/assets/wallpaper.jpg) |
-| `mazda-mx5` | ![Preview](mazda-mx5/assets/thumbnail.jpg) | `moonlit-rooftop-cat` | ![Preview](moonlit-rooftop-cat/assets/thumbnail.jpg) | `mount-fuji` | ![Preview](mount-fuji/assets/thumbnail.jpg) |
-| `mountain-sunset` | ![Preview](mountain-sunset/assets/thumbnail.jpg) | `neko-anime` | ![Preview](neko-anime/assets/thumbnail.jpg) | `neon-gif` | ![Preview](neon-gif/assets/thumbnail.jpg) |
-| `neverness-to-everness` | ![Preview](neverness-to-everness/assets/thumbnail.jpg) | `nissan` | ![Preview](nissan/assets/thumbnail.jpg) | `nissan-skyline` | ![Preview](nissan-skyline/assets/thumbnail.jpg) |
-| `ocean-in-jar` | ![Preview](ocean-in-jar/assets/thumbnail.jpg) | `oni-anime-girl` | ![Preview](oni-anime-girl/assets/thumbnail.jpg) | `oni-robot` | ![Preview](oni-robot/assets/thumbnail.jpg) |
-| `pink-bloom` | ![Preview](pink-bloom/assets/thumbnail.jpg) | `pirates-of-the-caribbean` | ![Preview](pirates-of-the-caribbean/assets/thumbnail.jpg) | `pixel-gaming-room` | ![Preview](pixel-gaming-room/assets/thumbnail.jpg) |
-| `pixel-sakura-city` | ![Preview](pixel-sakura-city/assets/thumbnail.jpg) | `pokeball` | ![Preview](pokeball/assets/thumbnail.jpg) | `purrple-cat` | ![Preview](purrple-cat/assets/thumbnail.jpg) |
-| `rdr2` | ![Preview](rdr2/assets/wallpaper.jpg) | `sakura-lake` | ![Preview](sakura-lake/assets/thumbnail.jpg) | `spiderman` | ![Preview](spiderman/assets/thumbnail.jpg) |
-| `spiderverse` | ![Preview](spiderverse/assets/thumbnail.jpg) | `super-mario-pixel` | ![Preview](super-mario-pixel/assets/thumbnail.jpg) | `the-dark-river` | ![Preview](the-dark-river/assets/thumbnail.jpg) |
-| `zoro-blue` | ![Preview](zoro-blue/assets/thumbnail.jpg) | `zoro-dragon` | ![Preview](zoro-dragon/assets/thumbnail.jpg) | | |
-
----
-
-## Requirements
-
-Install these before running the install script.
-
-| Distro       | Command                                                                 |
-| ------------ | ----------------------------------------------------------------------- |
-| **Arch**     | `pacman -S sddm qt5-quickcontrols2 qt5-graphicaleffects qt5-declarative` |
-| **Fedora**   | `dnf install sddm qt5-qtdeclarative qt5-qtgraphicaleffects`             |
-| **Debian/Ubuntu** | `apt install sddm qml-module-qtquick2 qml-module-qtgraphicaleffects qml-module-qtquick-controls2` |
-| **openSUSE** | `zypper install sddm libqt5-qtdeclarative qt5-graphicaleffects`         |
-
-> The install script auto-detects your Qt version (Qt5 or Qt6) and patches
-> import lines automatically — no manual editing needed.
-
----
+[Browse the showcase](https://kadhiravaneg.github.io/sddm-themes/) · [Theme gallery](docs/GALLERY.md) · [Customization](docs/CUSTOMIZATION.md) · [Development and testing](docs/TESTING.md)
 
 ## Install
+
+Install SDDM and Python 3 first. Animated themes also require FFmpeg. The installer detects the available greeter and installs missing QML modules on Arch, Debian/Ubuntu, Fedora, and openSUSE.
 
 ```bash
 git clone https://github.com/KADHIRAVANEG/sddm-themes
 cd sddm-themes
-sudo ./install.sh marvel        # replace marvel with any theme id above
-systemctl restart sddm          # or reboot
+./install.sh --list
+sudo ./install.sh marvel
 ```
 
-The script:
-- Detects Qt5 / Qt6 and patches QML imports automatically
-- Copies the theme to `/usr/share/sddm/themes/<id>`
-- Sets `Current=<id>` in `/etc/sddm.conf`
-- Backs up any existing theme before overwriting
+Without a theme ID, the installer prompts for a theme number. Use `--qt 5` or `--qt 6` to select a greeter explicitly; both require the corresponding SDDM executable. Themes use Qt 5.15 or Qt6 APIs. Qt selection through theme metadata requires an SDDM version supporting `QtVersion` (SDDM 0.21 or newer is recommended).
 
----
+The installer prepares the complete package, converts animated media, sets Qt metadata, and checks that the staged package starts in the installed greeter before replacing the active theme. Existing themes and `/etc/sddm.conf` are backed up. A preparation or startup failure leaves the active package unchanged; a configuration publication failure restores the old package. Other files in `/etc/sddm.conf.d` are preserved; `/etc/sddm.conf` provides the final theme setting.
 
-## Preview without rebooting
+The theme takes effect at the next login. **Save your work before restarting SDDM from a TTY:** restarting the display manager ends graphical sessions.
+
+## Preview
 
 ```bash
-sddm-greeter --test-mode --theme /usr/share/sddm/themes/marvel
-# Qt6 systems:
+# Preview an installed Qt6 package without changing your login session:
 sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/marvel
+
+# Stage temporary packages and inspect them interactively:
+./test_all.sh marvel neon-gif
+# Inspect all themes:
+./test_all.sh
 ```
 
----
+Use `--qt 5` for a Qt5 greeter. Manual preview logs are retained under `build/preview-logs/`; generated GIFs and packages live in temporary directories and are removed on exit. SDDM test mode does not authenticate users or execute power actions.
 
-## Customize
+Uninstalled animated themes show their shipped thumbnail in QML. The installer generates the GIF used by the installed greeter. The website plays the shipped MP4 directly.
 
-Each theme has its own `theme.conf` with a `brand` accent colour and
-`background` path. Drop in a different wallpaper at
-`<theme>/assets/wallpaper.*` and reinstall.
+Every design uses an account dropdown with the last logged-in user selected by default. Themes read SDDM's remembered user; SDDM handles saving it after a successful login. If that account is unavailable, the selector falls back to the saved account index or the first available account. The selection stays in sync between desktop and compact layouts.
 
-```ini
-[General]
-background=assets/wallpaper.jpg
-brand=#ed1d24
-```
+Failed logins clear and refocus the visible password, mark the field, and show feedback styled for that design. Starting a correction clears the old error. Feedback stays clear of login and system controls. Switching layouts clears both password fields while keeping the selected account and session.
 
----
+Signing-in and failed-login messages use theme-specific wording and a status treatment matched to each design.
 
-## Showcase website
+All themes include a visible sign-in control, readable input text and a separate session/power footer. Desktop compositions scale to the display; smaller screens use a compact form with full-size controls. Generate a gallery of actual QML screenshots at five resolutions with `python3 scripts/check_qml.py --qt 6 --render build/theme-layouts`, then open `build/theme-layouts/index.html`. See [testing](docs/TESTING.md) for dependencies and [layout guidance](docs/LAYOUTS.md) for design conventions.
 
-A static showcase is included at the repo root — plain HTML / CSS / JS,
-zero build step.
+## Installer options
 
 ```bash
-# open directly
-xdg-open index.html
-
-# or serve locally
-python3 -m http.server 8000
+./install.sh neon-gif --dry-run
+sudo ./install.sh neon-gif --qt 6 --fps 12 --width 1280 --duration 15
+# Prepare a package under a local root without modifying system configuration:
+./install.sh marvel --qt 6 --root /tmp/sddm-staging
 ```
 
----
+Defaults bound animation conversion to 12 FPS, a maximum width of 1280 pixels, and a 15-second loop. Smaller sources are not enlarged. `--root` skips host package installation. `--skip-deps` lets you manage dependencies yourself. The installer never restarts SDDM automatically.
 
 ## Structure
 
-```
-sddm-themes/
-├── README.md
-├── install.sh
-├── index.html              ← showcase website
-├── styles.css
-├── script.js
-├── marvel/
-├── classic-jdm/
-├── alienx/
-├── drag-racer/
-├── gojo/
-├── kawaii/
-├── joker/
-├── rdr2/
-├── deadpool/
-├── bmw/
-└── <each theme>/
-    ├── Main.qml
-    ├── metadata.desktop
-    ├── theme.conf
-    └── assets/wallpaper.{jpg,png}
+```text
+themes/<id>/
+  Main.qml                 Distinct theme layout
+  metadata.desktop         SDDM metadata
+  theme.conf               Background and accent settings
+  components/              Generated copies of shared QML helpers
+  assets/                  Wallpaper, thumbnail, optional font
+common/                    Source of shared QML helpers
+website/                   Static showcase and generated catalog.js
+scripts/                   Installer, previews, media and validation tools
+tests/                     Installer, QML and browser regression checks
+docs/                      Gallery, customization and testing guides
+theme-catalog.json         Theme IDs, categories and website media paths
+install.sh                 Stable installer entry point
+test_all.sh                Stable manual preview entry point
+index.html                 Redirect to the showcase
 ```
 
-## Flow chart
+The helpers are copied into every theme so installed packages remain self-contained. Edit their source in `common/`, then run `python3 scripts/generate.py`.
 
-```mermaid
-flowchart LR
-    %% Styling Definitions
-    classDef root fill:#2c3e50,stroke:#34495e,stroke-width:2px,color:#fff;
-    classDef script fill:#f1c40f,stroke:#f39c12,stroke-width:2px,color:#000;
-    classDef web fill:#3498db,stroke:#2980b9,stroke-width:2px,color:#fff;
-    classDef theme fill:#8e44ad,stroke:#7d3c98,stroke-width:2px,color:#fff;
-    classDef asset fill:#ecf0f1,stroke:#bdc3c7,stroke-width:1px,color:#2c3e50;
+## Website
 
-    Root[sddm-themes]:::root
-    
-    %% Repository Root Files
-    Root --> Readme[README.md]:::asset
-    Root --> Install[install.sh]:::script
-    Root --> Web[Showcase Website]:::web
-    
-    %% Website components
-    Web --> Index[index.html]:::web
-    Web --> CSS[styles.css]:::web
-    Web --> JS[script.js]:::web
-
-    %% Theme Collections
-    Root --> Themes[Theme Directories]:::theme
-    
-    Themes --> Marvel[marvel/]:::theme
-    Themes --> JDM[classic-jdm/]:::theme
-    Themes --> Alien[alienx/]:::theme
-    Themes --> More[...]
-    Themes --> Joker[joker/]:::theme
-    
-    %% Theme Anatomy (Example)
-    Marvel --> QML[Main.qml]:::asset
-    Marvel --> Meta[metadata.desktop]:::asset
-    Marvel --> Conf[theme.conf]:::asset
-    Marvel --> Assets[assets/]:::asset
-    Assets --> Wallpaper[wallpaper.jpg/png]:::asset
+```bash
+python3 -m http.server 8000
+# Open http://localhost:8000/website/
 ```
 
----
+You can also open `website/index.html` directly. Browser playback/clipboard policies vary; thumbnails and manual command copying remain available. Website greeter overlays are illustrative HTML previews, not QML screenshots.
 
-## Notes
+GitHub Pages deployment runs the validation, installer, Qt5/Qt6 and browser checks before publishing a staged site containing only the website and its media. Website videos are encoded as short, silent previews; installation still uses the original files.
 
-- SDDM ≥ 0.19 required
-- These themes only render on a real Linux machine with SDDM/Qt installed —
-  the web showcase displays wallpapers and metadata only
-- Tested on Arch Linux with Hyprland and KDE Plasma
+## Author
 
----
+**KADHIRAVANEG** (alias **Kadhiravan E.G.**)
+- GitHub: [@KADHIRAVANEG](https://github.com/KADHIRAVANEG)
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+MIT — see [LICENSE](LICENSE).

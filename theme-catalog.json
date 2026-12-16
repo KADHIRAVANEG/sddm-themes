@@ -1,0 +1,621 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "id": "marvel",
+      "name": "MARVEL",
+      "tag": "cinematic title card",
+      "accent": "#ed1d24",
+      "cats": [
+        "marvel",
+        "dark"
+      ],
+      "wallpaper": "assets/wallpaper.jpg",
+      "thumbnail": "assets/wallpaper.jpg",
+      "animated": false
+    },
+    {
+      "id": "classic-jdm",
+      "name": "CLASSIC JDM",
+      "tag": "instrument cluster HUD",
+      "accent": "#ffb020",
+      "cats": [
+        "cars"
+      ],
+      "wallpaper": "assets/wallpaper.jpg",
+      "thumbnail": "assets/wallpaper.jpg",
+      "animated": false
+    },
+    {
+      "id": "alienx",
+      "name": "ALIEN X",
+      "tag": "omnitrix command console",
+      "accent": "#39ff14",
+      "cats": [
+        "cyber",
+        "dark"
+      ],
+      "wallpaper": "assets/wallpaper.png",
+      "thumbnail": "assets/wallpaper.png",
+      "animated": false
+    },
+    {
+      "id": "drag-racer",
+      "name": "DRAG RACER",
+      "tag": "racing telemetry overlay",
+      "accent": "#ff3b30",
+      "cats": [
+        "cars"
+      ],
+      "wallpaper": "assets/wallpaper.jpg",
+      "thumbnail": "assets/wallpaper.jpg",
+      "animated": false
+    },
+    {
+      "id": "gojo",
+      "name": "GOJO",
+      "tag": "manga monochrome split",
+      "accent": "#cfcfcf",
+      "cats": [
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.png",
+      "thumbnail": "assets/wallpaper.png",
+      "animated": false
+    },
+    {
+      "id": "kawaii",
+      "name": "KAWAII",
+      "tag": "pastel rounded card",
+      "accent": "#ff9ec7",
+      "cats": [
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.png",
+      "thumbnail": "assets/wallpaper.png",
+      "animated": false
+    },
+    {
+      "id": "joker",
+      "name": "JOKER",
+      "tag": "off-center theatrical strip",
+      "accent": "#8bc34a",
+      "cats": [
+        "dark",
+        "marvel"
+      ],
+      "wallpaper": "assets/wallpaper.jpg",
+      "thumbnail": "assets/wallpaper.jpg",
+      "animated": false
+    },
+    {
+      "id": "rdr2",
+      "name": "RDR2",
+      "tag": "wanted-poster western",
+      "accent": "#c79a4a",
+      "cats": [
+        "dark"
+      ],
+      "wallpaper": "assets/wallpaper.jpg",
+      "thumbnail": "assets/wallpaper.jpg",
+      "animated": false
+    },
+    {
+      "id": "deadpool",
+      "name": "DEADPOOL",
+      "tag": "snarky chat-bubble panel",
+      "accent": "#d4202c",
+      "cats": [
+        "marvel"
+      ],
+      "wallpaper": "assets/wallpaper.jpg",
+      "thumbnail": "assets/wallpaper.jpg",
+      "animated": false
+    },
+    {
+      "id": "bmw",
+      "name": "BMW MUSEUM",
+      "tag": "M-stripe ignition HUD",
+      "accent": "#1c69d4",
+      "cats": [
+        "cars"
+      ],
+      "wallpaper": "assets/wallpaper.jpg",
+      "thumbnail": "assets/wallpaper.jpg",
+      "animated": false
+    },
+    {
+      "id": "neon-gif",
+      "name": "NEON",
+      "tag": "animated cyberpunk loop",
+      "accent": "#00ffcc",
+      "cats": [
+        "cyber"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "zoro-dragon",
+      "name": "ZORO DRAGON",
+      "tag": "anime swordsman aura",
+      "accent": "#00ff44",
+      "cats": [
+        "anime",
+        "dark"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "bmw-m3",
+      "name": "BMW M3",
+      "tag": "euro racing dash",
+      "accent": "#1c69d4",
+      "cats": [
+        "cars"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "nissan",
+      "name": "NISSAN DRIFT",
+      "tag": "JDM street vibes",
+      "accent": "#ffb020",
+      "cats": [
+        "cars"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "oni-anime-girl",
+      "name": "ONI GIRL",
+      "tag": "neon demon aesthetics",
+      "accent": "#ff00ff",
+      "cats": [
+        "anime",
+        "cyber"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "mazda-mx5",
+      "name": "MAZDA MX5",
+      "tag": "synthwave night drive",
+      "accent": "#ff2a6d",
+      "cats": [
+        "cars",
+        "cyber"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "oni-robot",
+      "name": "MECHA ONI",
+      "tag": "glitchy mecha HUD",
+      "accent": "#ff5500",
+      "cats": [
+        "cyber",
+        "dark"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "dodge",
+      "name": "DODGE HELLCAT",
+      "tag": "american muscle red",
+      "accent": "#d4202c",
+      "cats": [
+        "cars"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "spiderverse",
+      "name": "SPIDER-VERSE",
+      "tag": "comic book halftone",
+      "accent": "#00ffff",
+      "cats": [
+        "marvel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "spiderman",
+      "name": "SPIDERMAN",
+      "tag": "classic red blue hero",
+      "accent": "#e23636",
+      "cats": [
+        "marvel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "sakura-lake",
+      "name": "SAKURA LAKE",
+      "tag": "calm pink petals",
+      "accent": "#ffb7c5",
+      "cats": [
+        "nature",
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "mountain-sunset",
+      "name": "MOUNTAIN SUNSET",
+      "tag": "retro 80s outrun",
+      "accent": "#ff9d76",
+      "cats": [
+        "nature",
+        "cyber"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "mount-fuji",
+      "name": "MOUNT FUJI",
+      "tag": "minimal zen white",
+      "accent": "#d4f1f9",
+      "cats": [
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "the-dark-river",
+      "name": "THE DARK RIVER",
+      "tag": "moody gold gothic",
+      "accent": "#c5a059",
+      "cats": [
+        "dark",
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "purrple-cat",
+      "name": "PURRPLE CAT",
+      "tag": "lo-fi hip hop chill",
+      "accent": "#a854f7",
+      "cats": [
+        "anime",
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "hitagi-senjougahara",
+      "name": "SENJOUGAHARA",
+      "tag": "monogatari geometric red",
+      "accent": "#ff0000",
+      "cats": [
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "hilda-and-tepig",
+      "name": "HILDA & TEPIG",
+      "tag": "playful rounded orange",
+      "accent": "#ff8c00",
+      "cats": [
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "hoodie",
+      "name": "HOODIE HACKER",
+      "tag": "urban glitch green",
+      "accent": "#39ff14",
+      "cats": [
+        "cyber",
+        "dark"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "neko-anime",
+      "name": "NEKO KAWAII",
+      "tag": "pastel pink cyan box",
+      "accent": "#00ffff",
+      "cats": [
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "zoro-blue",
+      "name": "ZORO BLUE",
+      "tag": "intense sword aura",
+      "accent": "#00aaff",
+      "cats": [
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "cat-pond",
+      "name": "CAT POND",
+      "tag": "tranquil nature vibe",
+      "accent": "#4caf50",
+      "cats": [
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "cosmic-gateway",
+      "name": "COSMIC GATEWAY",
+      "tag": "deep space portal",
+      "accent": "#9c27b0",
+      "cats": [
+        "dark",
+        "cyber"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "everest",
+      "name": "MT. EVEREST",
+      "tag": "snowy peak minimal",
+      "accent": "#00bcd4",
+      "cats": [
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "fish-in-rock-pond",
+      "name": "KOI POND",
+      "tag": "zen rock pool",
+      "accent": "#ff9800",
+      "cats": [
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "moonlit-rooftop-cat",
+      "name": "MOONLIT ROOFTOP",
+      "tag": "lo-fi starry night",
+      "accent": "#673ab7",
+      "cats": [
+        "anime",
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "neverness-to-everness",
+      "name": "NTE ANIME",
+      "tag": "action character frame",
+      "accent": "#e91e63",
+      "cats": [
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "nissan-skyline",
+      "name": "NISSAN SKYLINE",
+      "tag": "r34 pure JDM",
+      "accent": "#f44336",
+      "cats": [
+        "cars"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "ocean-in-jar",
+      "name": "OCEAN JAR",
+      "tag": "surreal desktop pet",
+      "accent": "#03a9f4",
+      "cats": [
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pink-bloom",
+      "name": "PINK BLOOM",
+      "tag": "soft floral pastel",
+      "accent": "#e91e63",
+      "cats": [
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pirates-of-the-caribbean",
+      "name": "BLACK PEARL",
+      "tag": "cinematic stormy sea",
+      "accent": "#795548",
+      "cats": [
+        "dark"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-gaming-room",
+      "name": "PIXEL GAMING",
+      "tag": "retro 8-bit den",
+      "accent": "#8bc34a",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-sakura-city",
+      "name": "PIXEL SAKURA",
+      "tag": "retro tokyo dusk",
+      "accent": "#f06292",
+      "cats": [
+        "pixel",
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pokeball",
+      "name": "POKEBALL",
+      "tag": "clean catch layout",
+      "accent": "#f44336",
+      "cats": [
+        "anime",
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "super-mario-pixel",
+      "name": "SUPER MARIO",
+      "tag": "nostalgic 8-bit",
+      "accent": "#e52521",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "last-of-us",
+      "name": "THE LAST OF US",
+      "tag": "overgrown window",
+      "accent": "#c9aa70",
+      "cats": [
+        "nature"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-coffee",
+      "name": "PIXEL COFFEE",
+      "tag": "rainy caf\u00e9 window",
+      "accent": "#f3ac72",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-nightcity",
+      "name": "PIXEL NIGHT CITY",
+      "tag": "neon skyline",
+      "accent": "#f38cbd",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-rainyroom",
+      "name": "PIXEL RAINY ROOM",
+      "tag": "blue midnight room",
+      "accent": "#6ca9f2",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "pixel-skyscrappers",
+      "name": "PIXEL SKYSCRAPERS",
+      "tag": "sunset city silhouette",
+      "accent": "#ef91b8",
+      "cats": [
+        "pixel"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    },
+    {
+      "id": "uwu",
+      "name": "UWU",
+      "tag": "monochrome fantasy world",
+      "accent": "#c4d8ea",
+      "cats": [
+        "anime"
+      ],
+      "wallpaper": "assets/wallpaper.mp4",
+      "thumbnail": "assets/thumbnail.jpg",
+      "animated": true
+    }
+  ]
+}

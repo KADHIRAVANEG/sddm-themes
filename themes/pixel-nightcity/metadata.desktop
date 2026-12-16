@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=PIXEL NIGHT CITY
+Description=neon skyline
+Author=JOKER53
+Theme-Id=pixel-nightcity
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6
+Screenshot=assets/thumbnail.jpg

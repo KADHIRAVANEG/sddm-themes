@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=THE LAST OF US
+Description=overgrown window
+Author=JOKER53
+Theme-Id=last-of-us
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6
+Screenshot=assets/thumbnail.jpg
