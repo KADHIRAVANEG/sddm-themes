@@ -62,7 +62,8 @@ Defaults bound animation conversion to 12 FPS, a maximum width of 1280 pixels, a
 
 ```text
 themes/<id>/
-  Main.qml                 Distinct theme layout
+  Main.qml                 Theme entry point and authentication wiring
+  Composition.qml          Theme-owned responsive visual composition
   metadata.desktop         SDDM metadata
   theme.conf               Background and accent settings
   components/              Generated copies of shared QML helpers

@@ -326,18 +326,9 @@ const layouts = {
     </div>`,
 };
 
-/* generic fallback for themes without a specific layout */
-function genericLayout(t, n) {
-  return `
-    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 60%);z-index:1;"></div>
-    <div style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);width:600px;z-index:3;text-align:center;">
-      <div style="color:${t.accent};font-size:56px;font-weight:900;letter-spacing:.05em;text-shadow:0 0 40px ${t.accent}88;">${escapeHtml(t.name)}</div>
-      <div style="margin-top:24px;display:flex;justify-content:center;gap:16px;">
-        <div style="width:220px;height:48px;background:rgba(0,0,0,.6);border:1px solid ${t.accent};color:${t.accent};font-size:18px;line-height:48px;padding-left:12px;">${USER} ▾</div>
-        <div style="width:220px;height:48px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;line-height:48px;padding-left:12px;letter-spacing:4px;">••••••••</div>
-      </div>
-      <div style="margin-top:16px;font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.4);">${fmtHM(n)} &nbsp;·&nbsp; ${fmtDate(n).toUpperCase()}</div>
-    </div>`;
+// Theme-owned compositions replace generic fallback previews.
+for (const [id, svg] of Object.entries(window.THEME_COMPOSITIONS)) {
+  layouts[id] = now => svg.replaceAll("__CLOCK__", fmtHM(now));
 }
 
 /* ── DOM refs ─────────────────────────────── */
@@ -393,7 +384,7 @@ function startClock(t) {
   clearInterval(clockTimer);
   const render = () => {
     const fn = layouts[t.id];
-    $miniUi.innerHTML = fn ? fn(new Date()) : genericLayout(t, new Date());
+    $miniUi.innerHTML = fn(new Date());
   };
   render();
   clockTimer = setInterval(render, 1000);

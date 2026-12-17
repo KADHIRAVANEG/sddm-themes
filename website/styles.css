@@ -369,3 +369,6 @@ button:focus-visible, input:focus-visible { outline: 3px solid #ffffff; outline-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Native composition coordinates scale with the existing 1920px preview. */
+.composition-preview { display: block; width: 1920px; height: 1080px; overflow: hidden; }

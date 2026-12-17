@@ -28,3 +28,9 @@ The catalog controls the website and generated gallery; it does not overwrite th
 The individual desktop compositions scale with the screen. Below 1200 pixels wide or 680 pixels high, `CompactGreeter.qml` presents the same wallpaper and accent with full-size input controls. All username selectors are noneditable dropdowns. Both forms share the selected account; changing layouts clears the old and new password fields. The password failure handler always targets the form that is currently visible. Error styling clears when a user edits the password or changes accounts.
 
 Edit these templates in `common/` and regenerate the packaged copies. Do not edit `themes/<id>/components/` directly: CI checks that those copies match their source.
+
+## Responsive composition
+
+Edit a theme’s `Composition.qml` to change its layout, clock placement, decorative shapes, and form position. Each theme owns this file; regeneration does not overwrite it. `Main.qml` supplies its palette, controller, and wallpaper. Cat Pond through Super Mario and the six latest themes use this composition on desktop as well as compact screens.
+
+`common/CompactGreeter.qml` is the wallpaper and clock shell. `common/LoginForm.qml` owns account/password/sign-in behavior and supports stacked or horizontal controls. Edit these shared primitives only for changes that should apply across themes, then run `python3 scripts/generate.py`. See [design direction](DESIGN.md) for the individual compositions.

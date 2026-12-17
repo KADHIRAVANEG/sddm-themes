@@ -318,7 +318,12 @@ Rectangle {
         }
     }
 
-    Common.CompactGreeter {
+    Composition {
+        surface: "#ed090d13"
+        foreground: "#f4f4f4"
+        fontFamily: "sans-serif"
+        cornerRadius: 0
+        treatment: "stripe"
         id: compact
 
         anchors.fill: parent
@@ -350,14 +355,14 @@ Rectangle {
     Common.LoginStatus {
         treatment: "stripe"
         signingInText: qsTr("Starting engine…")
-        failedText: qsTr("Ignition denied. Check your credentials.")
+        failedText: qsTr("Sign-in failed. Check your password and try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "BMW MUSEUM"
-        fontFamily: viewport.compactMode ? "sans-serif" : passField.font.family
-        surface: viewport.compactMode || !passField.background || passField.background.color.a < 0.5 ? "#ed171717" : passField.background.color
-        foreground: viewport.compactMode || !passField.background || passField.background.color.a < 0.5 ? "#ffffff" : passField.color
-        cornerRadius: viewport.compactMode ? 10 : 7
+        fontFamily: viewport.compactMode ? compact.fontFamily : (viewport.compactMode ? "sans-serif" : passField.font.family)
+        surface: viewport.compactMode ? compact.surface : (viewport.compactMode || !passField.background || passField.background.color.a < 0.5 ? "#ed171717" : passField.background.color)
+        foreground: viewport.compactMode ? compact.foreground : (viewport.compactMode || !passField.background || passField.background.color.a < 0.5 ? "#ffffff" : passField.color)
+        cornerRadius: viewport.compactMode ? compact.cornerRadius : (viewport.compactMode ? 10 : 7)
         controller: auth
     }
 }

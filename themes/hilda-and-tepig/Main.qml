@@ -182,7 +182,12 @@ Rectangle {
         }
     }
 
-    Common.CompactGreeter {
+    Composition {
+        surface: "#f2fff4e0"
+        foreground: "#713c13"
+        fontFamily: "sans-serif"
+        cornerRadius: 22
+        treatment: "pill"
         id: compact
 
         anchors.fill: parent
@@ -214,14 +219,14 @@ Rectangle {
     Common.LoginStatus {
         treatment: "pill"
         signingInText: qsTr("Beginning the battle…")
-        failedText: qsTr("That move failed. Try again.")
+        failedText: qsTr("Sign-in failed. Check your password and try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "HILDA & TEPIG"
-        fontFamily: viewport.compactMode ? "sans-serif" : p.font.family
-        surface: viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ed171717" : p.background.color
-        foreground: viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ffffff" : p.color
-        cornerRadius: viewport.compactMode ? 10 : 20
+        fontFamily: viewport.compactMode ? compact.fontFamily : (viewport.compactMode ? "sans-serif" : p.font.family)
+        surface: viewport.compactMode ? compact.surface : (viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ed171717" : p.background.color)
+        foreground: viewport.compactMode ? compact.foreground : (viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ffffff" : p.color)
+        cornerRadius: viewport.compactMode ? compact.cornerRadius : (viewport.compactMode ? 10 : 20)
         controller: auth
     }
 }

@@ -326,7 +326,12 @@ Rectangle {
         }
     }
 
-    Common.CompactGreeter {
+    Composition {
+        surface: "#ed1a1012"
+        foreground: "#f5e9e9"
+        fontFamily: "sans-serif"
+        cornerRadius: 26
+        treatment: "pill"
         id: compact
 
         anchors.fill: parent
@@ -358,14 +363,14 @@ Rectangle {
     Common.LoginStatus {
         treatment: "pill"
         signingInText: qsTr("Checking the secret handshake…")
-        failedText: qsTr("Nope. Wrong password. Try again.")
+        failedText: qsTr("Sign-in failed. Check your password and try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "DEADPOOL"
-        fontFamily: viewport.compactMode ? "sans-serif" : passField.font.family
-        surface: viewport.compactMode || !passField.background || passField.background.color.a < 0.5 ? "#ed171717" : passField.background.color
-        foreground: viewport.compactMode || !passField.background || passField.background.color.a < 0.5 ? "#ffffff" : passField.color
-        cornerRadius: viewport.compactMode ? 10 : 20
+        fontFamily: viewport.compactMode ? compact.fontFamily : (viewport.compactMode ? "sans-serif" : passField.font.family)
+        surface: viewport.compactMode ? compact.surface : (viewport.compactMode || !passField.background || passField.background.color.a < 0.5 ? "#ed171717" : passField.background.color)
+        foreground: viewport.compactMode ? compact.foreground : (viewport.compactMode || !passField.background || passField.background.color.a < 0.5 ? "#ffffff" : passField.color)
+        cornerRadius: viewport.compactMode ? compact.cornerRadius : (viewport.compactMode ? 10 : 20)
         controller: auth
     }
 }

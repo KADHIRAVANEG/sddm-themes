@@ -180,7 +180,12 @@ Rectangle {
         }
     }
 
-    Common.CompactGreeter {
+    Composition {
+        surface: "#ed21182f"
+        foreground: "#e7d7ff"
+        fontFamily: "sans-serif"
+        cornerRadius: 22
+        treatment: "pill"
         id: compact
 
         anchors.fill: parent
@@ -212,14 +217,14 @@ Rectangle {
     Common.LoginStatus {
         treatment: "pill"
         signingInText: qsTr("Checking your paws…")
-        failedText: qsTr("Paws not recognized. Try again.")
+        failedText: qsTr("Sign-in failed. Check your password and try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "PURRPLE CAT"
-        fontFamily: viewport.compactMode ? "sans-serif" : p.font.family
-        surface: viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ed171717" : p.background.color
-        foreground: viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ffffff" : p.color
-        cornerRadius: viewport.compactMode ? 10 : 20
+        fontFamily: viewport.compactMode ? compact.fontFamily : (viewport.compactMode ? "sans-serif" : p.font.family)
+        surface: viewport.compactMode ? compact.surface : (viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ed171717" : p.background.color)
+        foreground: viewport.compactMode ? compact.foreground : (viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ffffff" : p.color)
+        cornerRadius: viewport.compactMode ? compact.cornerRadius : (viewport.compactMode ? 10 : 20)
         controller: auth
     }
 }

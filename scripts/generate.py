@@ -6,6 +6,8 @@ from pathlib import Path
 import shutil
 import sys
 
+from composition_preview import outputs as composition_outputs
+
 REPO = Path(__file__).resolve().parents[1]
 
 
@@ -19,6 +21,7 @@ def outputs():
         for component in (REPO / "common").glob("*.qml"):
             result[REPO / "themes" / theme["id"] / "components" / component.name] = component.read_text()
     result[REPO / "docs/GALLERY.md"] = gallery
+    result.update(composition_outputs(REPO, themes))
     return result
 
 

@@ -4,6 +4,7 @@ import QtQuick.Controls 2.15
 Button {
     id: button
 
+    property real cornerRadius: 4
     property color accent: "#ffffff"
     readonly property real luminance: 0.2126 * accent.r + 0.7152 * accent.g + 0.0722 * accent.b
 
@@ -24,7 +25,7 @@ Button {
 
     background: Rectangle {
         color: button.down ? Qt.darker(button.accent, 1.2) : button.accent
-        radius: 4
+        radius: button.cornerRadius
         border.width: button.activeFocus ? 3 : 1
         border.color: button.activeFocus ? "#ffffff" : button.accent
         opacity: button.enabled ? 1 : 0.6

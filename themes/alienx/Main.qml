@@ -177,7 +177,12 @@ Rectangle {
         }
     }
 
-    Common.CompactGreeter {
+    Composition {
+        surface: "#ed001100"
+        foreground: "#d6ffd0"
+        fontFamily: "Monospace"
+        cornerRadius: 0
+        treatment: "line"
         id: compact
 
         anchors.fill: parent
@@ -209,14 +214,14 @@ Rectangle {
     Common.LoginStatus {
         treatment: "line"
         signingInText: qsTr("Scanning DNA signature…")
-        failedText: qsTr("DNA signature rejected. Try again.")
+        failedText: qsTr("Sign-in failed. Check your password and try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "ALIEN X"
-        fontFamily: viewport.compactMode || !alienPassword ? "sans-serif" : alienPassword.font.family
-        surface: viewport.compactMode || !alienPassword.background || alienPassword.background.color.a < 0.5 ? "#ed171717" : alienPassword.background.color
-        foreground: viewport.compactMode || !alienPassword.background || alienPassword.background.color.a < 0.5 ? "#ffffff" : alienPassword.color
-        cornerRadius: viewport.compactMode ? 10 : 0
+        fontFamily: viewport.compactMode ? compact.fontFamily : (viewport.compactMode || !alienPassword ? "sans-serif" : alienPassword.font.family)
+        surface: viewport.compactMode ? compact.surface : (viewport.compactMode || !alienPassword.background || alienPassword.background.color.a < 0.5 ? "#ed171717" : alienPassword.background.color)
+        foreground: viewport.compactMode ? compact.foreground : (viewport.compactMode || !alienPassword.background || alienPassword.background.color.a < 0.5 ? "#ffffff" : alienPassword.color)
+        cornerRadius: viewport.compactMode ? compact.cornerRadius : (viewport.compactMode ? 10 : 0)
         controller: auth
     }
 }

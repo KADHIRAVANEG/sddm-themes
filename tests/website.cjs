@@ -26,6 +26,16 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
     });
     await page.goto('http://localhost/website/');
     assert.equal(await page.locator('.card').count(), 50);
+    // Every catalog theme must have an individual preview; no generic fallback.
+    assert.deepEqual(await page.evaluate(() => themes.filter(t => typeof layouts[t.id] !== 'function').map(t => t.id)), []);
+    assert.deepEqual(await page.evaluate(() => {
+      const parser = new DOMParser();
+      return Object.entries(window.THEME_COMPOSITIONS).filter(([id]) => {
+        const node = parser.parseFromString(layouts[id](new Date()), 'image/svg+xml');
+        return node.querySelector('parsererror') || !node.querySelector('svg.composition-preview') || node.documentElement.textContent.includes('__CLOCK__');
+      }).map(([id]) => id);
+    }), []);
+
     assert.equal(await page.evaluate(() => {
       const originalName = themes[0].name;
       const originalTag = themes[0].tag;

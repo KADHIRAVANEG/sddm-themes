@@ -291,7 +291,12 @@ Rectangle {
         }
     }
 
-    Common.CompactGreeter {
+    Composition {
+        surface: "#ed151109"
+        foreground: "#eadab9"
+        fontFamily: "serif"
+        cornerRadius: 2
+        treatment: "panel"
         id: compact
 
         anchors.fill: parent
@@ -323,14 +328,14 @@ Rectangle {
     Common.LoginStatus {
         treatment: "panel"
         signingInText: qsTr("Crossing the dark river…")
-        failedText: qsTr("The river turned you back. Try again.")
+        failedText: qsTr("Sign-in failed. Check your password and try again.")
         compactMode: viewport.compactMode
         accent: root.themeAccent
         title: "THE DARK RIVER"
-        fontFamily: viewport.compactMode ? "sans-serif" : p.font.family
-        surface: viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ed171717" : p.background.color
-        foreground: viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ffffff" : p.color
-        cornerRadius: viewport.compactMode ? 10 : 0
+        fontFamily: viewport.compactMode ? compact.fontFamily : (viewport.compactMode ? "sans-serif" : p.font.family)
+        surface: viewport.compactMode ? compact.surface : (viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ed171717" : p.background.color)
+        foreground: viewport.compactMode ? compact.foreground : (viewport.compactMode || !p.background || p.background.color.a < 0.5 ? "#ffffff" : p.color)
+        cornerRadius: viewport.compactMode ? compact.cornerRadius : (viewport.compactMode ? 10 : 0)
         controller: auth
     }
 }
